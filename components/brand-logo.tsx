@@ -5,10 +5,12 @@ export function BrandLogo({
   className,
   variant = "dark",
   showTagline = false,
+  preload = false,
 }: {
   className?: string
   variant?: "dark" | "light"
   showTagline?: boolean
+  preload?: boolean
 }) {
   const wordColor = variant === "light" ? "text-white" : "text-navy"
   const subColor = variant === "light" ? "text-white/70" : "text-muted-foreground"
@@ -20,9 +22,10 @@ export function BrandLogo({
       >
         <Image
           src="/images/imariva-logo.png"
-          alt="IMARIVA logo"
+          alt="IMARIVA Human Capital & Business Advisory logo"
           width={44}
           height={44}
+          preload={preload}
           className="h-full w-full object-cover"
         />
       </span>

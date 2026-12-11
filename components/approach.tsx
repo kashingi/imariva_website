@@ -1,12 +1,5 @@
 import { SectionHeading } from "@/components/section-heading"
-
-const STEPS = [
-  { n: "01", title: "Discover", body: "We understand your business, people, culture, challenges and objectives." },
-  { n: "02", title: "Diagnose", body: "We identify gaps, risks, opportunities and priorities." },
-  { n: "03", title: "Design", body: "We develop practical solutions suited to your business." },
-  { n: "04", title: "Implement", body: "We help put the agreed systems into practice." },
-  { n: "05", title: "Develop", body: "We continuously improve the systems as your organization grows." },
-]
+import { APPROACH_STEPS } from "@/lib/services-data"
 
 export function Approach() {
   return (
@@ -18,7 +11,7 @@ export function Approach() {
       />
 
       <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-        {STEPS.map((step) => (
+        {APPROACH_STEPS.map((step) => (
           <li
             key={step.n}
             className="group relative rounded-xl border border-border bg-card p-6 shadow-sm transition-colors hover:border-gold"

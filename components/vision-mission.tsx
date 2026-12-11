@@ -20,13 +20,16 @@ const PILLARS = [
 
 export function VisionMission() {
   return (
-    <section className="bg-secondary">
+    <section className="bg-secondary" aria-labelledby="vision-mission-heading">
       <div className="mx-auto max-w-6xl px-5 py-20 md:py-24">
+        <h2 id="vision-mission-heading" className="sr-only">
+          Our Vision, Mission and Promise
+        </h2>
         <div className="grid gap-6 md:grid-cols-3">
           {PILLARS.map((p) => (
             <div key={p.title} className="rounded-xl border border-border bg-card p-7 shadow-sm">
               <span className="grid h-12 w-12 place-items-center rounded-lg bg-navy text-gold">
-                <p.icon className="h-6 w-6" />
+                <p.icon className="h-6 w-6" aria-hidden="true" />
               </span>
               <h3 className="mt-5 font-serif text-xl font-bold text-navy">{p.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.body}</p>

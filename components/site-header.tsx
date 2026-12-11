@@ -7,12 +7,12 @@ import { BrandLogo } from "@/components/brand-logo"
 import { cn } from "@/lib/utils"
 
 const NAV = [
-  { label: "About", href: "#about" },
-  { label: "Approach", href: "#approach" },
-  { label: "Services", href: "#services" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Values", href: "#values" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Approach", href: "/#approach" },
+  { label: "Services", href: "/#services" },
+  { label: "Solutions", href: "/#solutions" },
+  { label: "Values", href: "/#values" },
+  { label: "Contact", href: "/#contact" },
 ]
 
 export function SiteHeader() {
@@ -21,26 +21,26 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
-        <Link href="#top" aria-label="IMARIVA home">
-          <BrandLogo />
+        <Link href="/" aria-label="IMARIVA home">
+          <BrandLogo preload />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {NAV.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-sm font-medium text-foreground/80 transition-colors hover:text-gold"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="rounded-md bg-navy px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-navy-deep"
           >
             Get in touch
-          </a>
+          </Link>
         </nav>
 
         <button
@@ -50,7 +50,7 @@ export function SiteHeader() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
       </div>
 
@@ -62,14 +62,14 @@ export function SiteHeader() {
       >
         <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-3" aria-label="Mobile">
           {NAV.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
               className="rounded-md px-2 py-2.5 text-sm font-medium text-foreground/80 hover:bg-secondary hover:text-gold"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>
